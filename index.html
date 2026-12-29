@@ -6,86 +6,56 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Driveside | Join the waitlist</title>
 <meta name="description" content="Driveside is a pre-launch app connecting drivers with mobile auto pros who come to you. Join the waitlist.">
-<meta name="theme-color" content="#0e0f13">
+<meta name="theme-color" content="#131313">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Driveside | Join the waitlist">
-<meta property="og:description" content="Car help that comes to you. Coming soon.">
+<meta property="og:description" content="A waitlist for drivers and mobile auto pros.">
 <meta property="og:url" content="https://driveside.us/">
 <meta property="og:image" content="https://driveside.us/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--red:#d6201c;--amber:#ffc107;--bg:#0e0f13;--card:#181a21;--line:#2b2e38;--mute:#a7acb8}
+:root{color-scheme:dark;--bg:#131313;--surface:#191919;--control:#20201f;--ink:#f5f3ee;--muted:#b3b0aa;--quiet:#a19d95;--rule:#373532;--red:#ce2522;--signal:#ff776d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{color:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;background:radial-gradient(900px 520px at 12% -8%,rgba(214,32,28,.38),transparent 70%),var(--bg)}
-.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:8px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand .tile{width:40px;height:40px;border-radius:10px;display:block}
-.brand .word{height:19px;width:auto;display:block}
-.badge{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,193,7,.45);border-radius:99px;padding:5px 10px;white-space:nowrap}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px;padding-bottom:30px}
-h1{font-size:clamp(42px,12.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:850;text-wrap:balance}
-h1 span{display:block;color:var(--amber);text-wrap:balance}
-.lead{margin-top:16px;font-size:18px;color:#d5d8df;max-width:34em}
-.road{display:block;width:100%;height:auto;margin-top:22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.dash{stroke-dasharray:14 18;animation:drive 1.3s linear infinite}
-@keyframes drive{to{stroke-dashoffset:-32}}
-@media (prefers-reduced-motion:reduce){.dash{animation:none}html{scroll-behavior:auto}}
-.card{background:linear-gradient(180deg,#1d2028,var(--card));border:1px solid var(--line);border-top:4px solid var(--red);border-radius:20px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45);scroll-margin-top:14px}
-.card h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
-.card h2+p{color:var(--mute);font-size:14px;margin-top:4px}
-fieldset{border:0;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0f1116;border:1px solid var(--line);border-radius:14px;padding:5px}
-legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--mute);padding:6px}
-.opt input:checked+span{background:var(--red);color:#fff}
-.opt input:focus-visible+span{outline:2px solid var(--amber)}
-label.f{display:block;font-size:13px;font-weight:700;margin-top:14px;color:#dfe2e8}
-input.in{display:block;width:100%;margin-top:6px;background:#0f1116;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:13px 14px;outline:0}
-input.in:focus{border-color:var(--amber)}
-input.in[aria-invalid=true]{border-color:#ff6b66}
-input.in::placeholder{color:#6f7482}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.err{color:#ff8d88;font-size:14px;font-weight:600;margin-top:10px}
-.err:empty{margin:0}
-button{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;background:var(--red);color:#fff;font-family:inherit;font-size:17px;font-weight:800;line-height:1.2;padding:18px;cursor:pointer}
-button:hover{background:#ec2a25}
-button:disabled{opacity:.65;cursor:wait}
-.fine{font-size:12.5px;color:var(--mute);margin-top:12px;text-align:center}
-#done{text-align:center;padding:26px 4px}
-#done .tick{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;background:var(--amber);color:#111;font-size:34px;font-weight:900;display:grid;place-items:center}
-#done p{color:#d5d8df;margin-top:10px}
-#again{background:transparent;border:1.5px solid var(--line);font-size:15px;padding:14px}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{width:min(1120px,calc(100% - 96px));margin-inline:auto}
+header{min-height:84px;padding-block:calc(16px + env(safe-area-inset-top)) 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:9px}.brand .tile{width:38px;height:38px;display:block}.brand .word{height:18px;width:auto;display:block}
+.badge{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.badge::before{content:"";height:7px;width:7px;background:var(--signal);display:block}
+main{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(330px,.84fr);gap:clamp(40px,7.4vw,106px);align-items:start;padding-block:64px 62px}
+.hero{padding-top:13px}.hero::before{content:"";display:block;width:36px;height:4px;background:var(--red);margin-bottom:24px}
+h1{font-size:clamp(44px,5.9vw,79px);line-height:.99;letter-spacing:-.06em;font-weight:800;max-width:12ch;text-wrap:balance}
+.lead{max-width:35ch;margin-top:22px;font-size:clamp(16px,1.55vw,19px);line-height:1.5;color:var(--muted)}
+.demo-link{display:inline-flex;align-items:center;gap:12px;width:max-content;min-height:44px;margin-top:18px;padding-block:4px;color:var(--ink);font-size:14px;font-weight:650;text-decoration:none}
+.demo-link span:first-child{text-decoration:underline;text-decoration-color:#827e76;text-underline-offset:5px}.demo-link span:last-child{color:var(--signal);font-size:17px;line-height:1}.demo-link:hover span:first-child{text-decoration-color:var(--signal)}
+:is(a,button):focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.card{border-top:2px solid var(--red);border-inline:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--surface);padding:25px 26px 23px}
+.card h2{font-size:28px;letter-spacing:-.035em;line-height:1.13}.card h2+p{color:var(--muted);font-size:14px;margin-top:7px}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:19px;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.opt{position:relative;min-width:0}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;height:100%;min-height:44px;padding:7px 6px;border:1px solid #494744;border-radius:3px;color:var(--muted);font-size:13px;font-weight:650;line-height:1.2}
+.opt span::before{content:"";width:8px;height:8px;border:1px solid var(--quiet);border-radius:50%;flex:none}
+.opt input:checked+span{color:var(--ink);background:#2a1d1b;border-color:#c74a43}.opt input:checked+span::before{background:var(--signal);border-color:var(--signal)}
+.opt input:focus-visible+span{outline:2px solid var(--signal);outline-offset:2px}
+label.f{display:block;margin-top:12px;color:var(--ink);font-size:13px;font-weight:650}.req{color:var(--signal)}
+.in{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px 11px;border:1px solid #514e49;border-radius:3px;background:var(--control);color:var(--ink);font:inherit;font-size:16px;font-weight:450;line-height:1.25;outline:0}
+.in:focus{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal)}.in[aria-invalid=true]{border-color:var(--signal)}.in::placeholder{color:#a09d96}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.err{color:#ff928a;margin-top:9px;font-size:13px;font-weight:650}.err:empty{margin:0}
+button{display:block;width:100%;min-height:47px;margin-top:16px;padding:12px;border:0;border-radius:3px;background:var(--red);color:#fff;font-family:inherit;font-size:15px;font-weight:750;cursor:pointer}
+button:hover{background:#e02d28}button:disabled{opacity:.65;cursor:wait}
+.fine{margin-top:11px;color:var(--quiet);font-size:12px;line-height:1.5}
+#done{padding-block:12px}#done .tick{display:grid;place-items:center;width:43px;height:43px;margin-bottom:14px;border:1px solid var(--red);color:var(--signal);font-size:25px}#done p{margin-top:9px;color:var(--muted)}#again{background:transparent;border:1px solid #514e49}
 [hidden]{display:none!important}
-.what{padding-top:6px;padding-bottom:36px}
-.what h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:14px}
-.what ul{list-style:none;display:grid;gap:12px}
-.what li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.what li b{display:block;font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
-.what li i{display:block;width:30px;height:4px;border-radius:4px;background:var(--red);margin-bottom:12px}
-.what li p{color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;padding-top:20px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-@media (min-width:880px){
-  .wrap{padding-left:32px;padding-right:32px}
-  main{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:44px;padding-bottom:48px}
-  .card{padding:30px}
-  .what ul{grid-template-columns:repeat(3,1fr)}
-}
-@media (max-width:879px){.road{display:none}}
-
-.demo-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:14px 18px;border:1.5px solid var(--red);border-radius:14px;background:#121419;color:#fff;text-decoration:none;font-size:16px;font-weight:800;line-height:1.2;transition:background .15s,border-color .15s,transform .15s}
-.demo-link:hover{background:rgba(214,32,28,.16);border-color:#ec2a25;transform:translateY(-1px)}
-.demo-link:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.demo-link .road-mark{width:20px;height:22px;flex:none}
-
-select.in{display:block;width:100%;margin-top:6px;background:#0f1116;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:13px 14px;outline:0}
-select.in:focus{border-color:var(--amber)}
-select.in[aria-invalid=true]{border-color:#ff6b66}
-.req{color:var(--amber)}
+.what{display:grid;gap:16px;padding-block:23px 33px;border-top:1px solid var(--rule)}
+.what h2{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--quiet)}
+.what ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.what li b{display:block;margin-bottom:4px;color:var(--ink);font-size:16px;font-weight:700}.what li p{max-width:45ch;color:var(--muted);font-size:14px}
+footer{padding-block:17px calc(23px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);color:var(--quiet);font-size:12px;line-height:1.55}
+@media(max-width:850px){.wrap{width:min(680px,calc(100% - 64px))}main{grid-template-columns:1fr;gap:22px;padding-block:27px 32px}.hero{padding-top:0}.hero::before{margin-bottom:15px}h1{font-size:clamp(42px,8vw,59px)}.lead{margin-top:14px}.demo-link{margin-top:6px}.card{padding:20px}.what{padding-bottom:25px}}
+@media(max-width:480px){.wrap{width:calc(100% - 40px)}header{min-height:66px}.brand .tile{width:32px;height:32px}.brand .word{height:16px}.badge{font-size:10px}main{padding-top:22px;gap:17px}.hero::before{width:28px;height:3px;margin-bottom:13px}h1{font-size:clamp(36px,10.5vw,50px)}.lead{font-size:15px}.card{padding:16px}.card h2{font-size:25px}.what ul{grid-template-columns:1fr;gap:13px}}
 </style>
 </head>
 <body>
@@ -95,19 +65,16 @@ select.in[aria-invalid=true]{border-color:#ff6b66}
 </header>
 
 <main class="wrap">
-  <section>
-    <h1>Car trouble? <span>Help comes to you.</span></h1>
-    <p class="lead">Driveside is an app in the works that connects drivers with mobile mechanics, detailers, tint installers and other auto pros.</p>
-    <svg class="road" viewBox="0 0 600 190" aria-hidden="true">
-      <path d="M-20 165C120 165 150 60 290 70S440 160 620 35" fill="none" stroke="#d6201c" stroke-width="54" stroke-linecap="round"/>
-      <path class="dash" d="M-20 165C120 165 150 60 290 70S440 160 620 35" fill="none" stroke="#ffc107" stroke-width="5"/>
-    </svg>
+  <section class="hero">
+    <h1>Mobile auto service</h1>
+    <p class="lead">We're building a way to find mechanics, detailers and tint installers who can work where your car is parked.</p>
+    <a class="demo-link" href="https://yourbusiness.linksystems.us/driveside/"><span>Try the clickable demo</span><span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="card" id="join">
     <form id="form" novalidate>
       <h2>Join the waitlist</h2>
-      <p>Hear from us when Driveside is ready to launch.</p>
+      <p>Leave your email or phone for a launch update.</p>
       <fieldset>
         <legend>Which are you?</legend>
         <label class="opt"><input type="radio" name="role" value="driver" checked><span>I need a pro</span></label>
@@ -142,20 +109,18 @@ select.in[aria-invalid=true]{border-color:#ff6b66}
       <p id="doneText"></p>
       <button id="again" type="button">Add someone else</button>
     </div>
-  <a class="demo-link" href="https://yourbusiness.linksystems.us/driveside/"><svg class="road-mark" viewBox="0 0 20 24" aria-hidden="true"><path d="M6 22c0-5 6-6 6-11s-4-6-4-9" fill="none" stroke="#d6201c" stroke-width="4" stroke-linecap="round"/><path d="M6 22c0-5 6-6 6-11s-4-6-4-9" fill="none" stroke="#ffc107" stroke-width="1.5" stroke-dasharray="2.2 3.2" stroke-linecap="round"/></svg><span>See how it works</span></a>
 </section>
 </main>
 
 <section class="what wrap">
-  <h2>What we're building</h2>
+  <h2>Who it's for</h2>
   <ul>
-    <li><i></i><b>Made for bad moments</b><p>Car won't start? Flat tire? Ask for help from where you are.</p></li>
-    <li><i></i><b>The shop comes to you</b><p>Repairs, detailing, tint and other car services at your home, work or wherever you're parked.</p></li>
-    <li><i></i><b>Jobs for mobile pros</b><p>A place for independent pros to get requests from drivers nearby.</p></li>
+    <li><b>Drivers</b><p>Find someone who can come to your home, work or wherever you're parked.</p></li>
+    <li><b>Mobile pros</b><p>Join the list if you want to find jobs from drivers close to you.</p></li>
   </ul>
 </section>
 
-<footer class="wrap">Driveside is pre-launch. The app isn't available yet, and joining the waitlist doesn't book or reserve any service. Not an emergency line: if you're in danger, call 911.</footer>
+<footer class="wrap">DriveSide isn't live yet. Joining the waitlist doesn't book a service. In an emergency, call 911.</footer>
 
 <script>
 var ENDPOINT='https://script.google.com/macros/s/AKfycbzMnBKhGKLHo2F528ahMhSdmU1IP5sPz3P6tW4NNG_PvpVheB0WJohOAXfkUX5RmqvizA/exec';
