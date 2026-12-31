@@ -3,6 +3,13 @@ const KEY = 'driveside-demo-v1';
 const WAIT_MS = 60000, TRIP_MS = 75000;
 const PROBLEMS = [['battery','Won\'t start','No arranca'],['tire','Flat tire','Ponchado'],['temp','Overheating','Se calienta'],['wrench','Other','Otro']];
 const TURNS = [['Clicking','Hace clic'],['Total silence','Nada de ruido'],['Cranks, no start','Gira, no prende'],['Not sure','No sé']];
+const REVIEW_PHRASES = {
+  1: [['Bad service','Mal servicio'],['Very late','Llegó muy tarde'],['Poor communication','Mala comunicación'],['Issue not fixed','No se resolvió'],['Unexpected cost','Costo inesperado']],
+  2: [['Late arrival','Llegó tarde'],['Hard to reach','Difícil de contactar'],['Job not finished','Trabajo sin terminar'],['Price above quote','Precio mayor al cotizado'],['Rushed service','Servicio apresurado']],
+  3: [['Reasonable wait','Espera razonable'],['Communication was okay','Comunicación aceptable'],['Job mostly done','Trabajo casi completo'],['Price matched the quote','Precio igual al cotizado'],['Room to improve','Puede mejorar']],
+  4: [['Fast arrival','Llegada rápida'],['Good communication','Buena comunicación'],['Professional','Profesional'],['Issue fixed','Problema resuelto'],['Fair price','Precio justo']],
+  5: [['Fast arrival','Llegada rápida'],['Good communication','Buena comunicación'],['Great service','Excelente servicio'],['Issue fixed','Problema resuelto'],['Fair price','Precio justo'],['Easy to book','Fácil de reservar']]
+};
 const ACCENT = {mech:'#c81e2c', detail:'#1662d4', tint:'#0b0b0d'};
 const SVCS = [['mech','Mechanic','Mecánico'],['detail','Detailing','Detallado'],['tint','Tinting','Polarizado']];
 const NOUN = {detail:{mechanic:'detailer', 'mecánico':'detallador'}, tint:{mechanic:'tinter', 'mecánico':'polarizador'}};
@@ -72,7 +79,7 @@ const ICON = {
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 let tour = null, more = false;
-const fresh = () => ({svc:'mech',step:'request',problem:0,turnKey:0,road:false,photo:'',car:'',place:'Moreno Valley',custom:null,turn:0,failed:null,offer:null,deadline:0,tripStart:0,near:false,arrivedAt:0,extra:null,chat:[],rating:0});
+const fresh = () => ({svc:'mech',step:'request',problem:0,turnKey:0,road:false,photo:'',car:'',place:'Moreno Valley',custom:null,turn:0,failed:null,offer:null,deadline:0,tripStart:0,near:false,arrivedAt:0,extra:null,chat:[],rating:0,reviewTags:[],appRating:0});
 let S = Object.assign({lang:'en',online:true,history:[],unread:{d:0,m:0}}, fresh(), load());
 let role = location.hash === '#mechanic' ? 'mech' : 'driver';
 let tab = 'home', dModal = null, mModal = null, draft = null, installEvent = null;
@@ -199,7 +206,7 @@ function sheet(){
     case 'booked': return `<h1>${t('Booked','Cita confirmada')}</h1>${track()}${whoCard(true)}<div class="sub">${t(`Waiting for ${mech().name} to confirm they\'re leaving.`,`Falta que ${mech().name} confirme que salió.`)}</div><div class="load"><i></i></div>${codeCard()}${solo(t('Demo: mechanic leaves now','Demo: el mecánico sale ya'))}${priceRows()}${cancelLink()}`;
     case 'onway': return `<div class="big"><span id="eta">${etaLeft()}</span> min</div><h2>${t(`${mech().name} is on the way`,`${mech().name} va en camino`)}</h2>${track()}${whoCard(true)}${codeCard()}${solo(t('Demo: skip to arrival','Demo: saltar a la llegada'))}<button class="btn alt" data-a="share">↗ ${t('Share my ETA','Compartir mi hora de llegada')}</button>${priceRows()}${cancelLink()}`;
     case 'arrived': case 'extra': return `<h1>${t(`${mech().name} is here`,`${mech().name} ya llegó`)}</h1>${track()}${whoCard(true)}${codeCard()}${S.step === 'arrived' ? solo(t('Demo: finish the job','Demo: terminar el trabajo')) : ''}${priceRows()}${S.extra ? rows([[esc(S.extra.what), `+$${S.extra.amount} ${S.extra.ok === null ? t('waiting','pendiente') : S.extra.ok ? t('approved','aprobado') : t('declined','rechazado')}`]]) : ''}<div class="note">${t('No extra work happens unless you approve the price here.','No se hace trabajo extra sin que apruebes el precio aquí.')}</div>`;
-    case 'done': return `<h1>${t('All done','Listo')}</h1>${track()}<div class="card">${receipt()}</div><h2>${t(`How was ${mech().name}?`,`¿Qué tal ${mech().name}?`)}</h2><div class="stars">${[1,2,3,4,5].map(n => `<button class="${n<=S.rating?'on':''}" data-a="rate" data-v="${n}" aria-label="${n}">★</button>`).join('')}</div><button class="btn" data-a="restart">${t('Back to home','Volver al inicio')}</button>`;
+    case 'done': return `<h1>${t('All done','Listo')}</h1>${track()}<div class="card">${receipt()}</div>${reviewBlock()}<button class="btn" data-a="restart">${t('Back to home','Volver al inicio')}</button>`;
     case 'none': return `<h1>${t('No mechanic confirmed','Ningún mecánico confirmó')}</h1>${handoffNote()}<div class="note bad">${menu() ? t('Nobody is free right now. Try again in a bit.','Nadie está libre ahora. Intenta más tarde.') : t('If you are somewhere unsafe, call 911, or call a tow truck or your roadside plan.','Si estás en peligro, llama al 911, o a una grúa o tu plan de asistencia.')}</div><button class="btn" data-a="restart">${t('Try again','Intentar de nuevo')}</button>`;
   }
 }
@@ -208,6 +215,34 @@ function receipt(){
   return rows([[t('Mechanic','Mecánico'), mech().name],[t('Job','Trabajo'), esc(jobText())],[t('Agreed range','Rango acordado'), `$${S.offer.low}–$${S.offer.high}`],[t('Extra work','Trabajo extra'), !S.extra ? t('None','Nada') : S.extra.ok ? `+$${S.extra.amount}` : t('Declined','Rechazado')],[t('Payment','Pago'), t('Not connected in demo','No conectado en demo')]]);
 }
 
+function reviewStars(action, current, label){
+  return `<div class="stars" role="group" aria-label="${label}">${[1,2,3,4,5].map(n => `<button type="button" class="${n<=current?'on':''}" data-a="${action}" data-v="${n}" aria-label="${t(`${n} star${n===1?'':'s'}`,`${n} estrella${n===1?'':'s'}`)}" aria-pressed="${n===current}">★</button>`).join('')}</div>`;
+}
+function reviewBlock(){
+  const selected = Array.isArray(S.reviewTags) ? S.reviewTags : [];
+  const phrases = S.rating ? REVIEW_PHRASES[S.rating] : [];
+  const proName = mech().name;
+  return `<section class="review-section" aria-label="${t('Review','Reseña')}">
+    <div class="card review-card">
+      <h2>${t(`How was ${proName}?`,`¿Qué tal ${proName}?`)}</h2>
+      <p class="sub">${t('Rate your pro, then choose any phrases that fit.','Califica a tu profesional y luego elige las frases que apliquen.')}</p>
+      ${reviewStars('rate',S.rating,t('Rate your pro','Califica a tu profesional'))}
+      ${S.rating ? `<p class="review-status" aria-live="polite">${t(`You rated ${proName} ${S.rating} out of 5 stars.`,`Calificaste a ${proName} con ${S.rating} de 5 estrellas.`)}</p>
+        <details class="review-menu" open>
+          <summary>${t('Quick phrases (optional)','Frases rápidas (opcional)')}</summary>
+          <p class="review-hint">${t('Pick any that fit.','Elige las que apliquen.')}</p>
+          <div class="review-options" role="group" aria-label="${t('Choose review phrases','Elige frases para la reseña')}">${phrases.map((phrase,i) => `<button type="button" class="review-chip" data-a="reviewTag" data-v="${i}" aria-pressed="${selected.includes(i)}">${esc(t(...phrase))}</button>`).join('')}</div>
+        </details>` : `<p class="review-hint">${t('Choose a star rating to see quick phrases.','Elige una calificación para ver frases rápidas.')}</p>`}
+    </div>
+    ${S.rating ? `<div class="card review-card app-review">
+      <h2>${t('How is Driveside itself?','¿Qué tal Driveside?')}</h2>
+      <p class="sub">${t('This rating is for the app, separate from the pro.','Esta calificación es para la app, aparte de la calificación del profesional.')}</p>
+      ${reviewStars('appRate',S.appRating,t('Rate the app','Califica la app'))}
+      ${S.appRating ? `<p class="review-status" aria-live="polite">${t(`You rated the app ${S.appRating} out of 5 stars.`,`Calificaste la app con ${S.appRating} de 5 estrellas.`)}</p>` : ''}
+      <p class="review-hint">${t('Feedback stays on this device in the demo. Nothing is sent.','En esta demo, los comentarios se quedan en este dispositivo. No se envía nada.')}</p>
+    </div>` : ''}
+  </section>`;
+}
 function driverPage(){
   if (tab === 'activity') return `<h1>${t('Activity','Actividad')}</h1><br>${S.history.length ? S.history.map(h => `<div class="card">${rows([[h.date, h.mech],[t('Job','Trabajo'), esc(h.job)],[t('Range','Rango'), h.price]])}</div>`).join('') : `<div class="sub">${t('Finished jobs show up here.','Aquí salen los trabajos terminados.')}</div>`}`;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -353,7 +388,7 @@ const actions = {
     toast(t('Finding you…','Buscando…'));
     navigator.geolocation.getCurrentPosition(p => set({custom:[p.coords.latitude, p.coords.longitude]}), () => toast(t('Couldn\'t get your location. Pick a city.','No pudimos ubicarte. Elige ciudad.')), {timeout:10000});
   },
-  request: () => { buzz(); draft = null; set({code:String(1000 + Math.floor(Math.random()*9000)), step:'waiting', turn:0, failed:null, offer:null, extra:null, chat:[], rating:0, near:false, unread:{d:0,m:0}, deadline:Date.now()+WAIT_MS}); if (!S.online) toast(t('The mechanic is offline. Set them online.','El mecánico está desconectado.')); },
+  request: () => { buzz(); draft = null; set({code:String(1000 + Math.floor(Math.random()*9000)), step:'waiting', turn:0, failed:null, offer:null, extra:null, chat:[], rating:0, reviewTags:[], appRating:0, near:false, unread:{d:0,m:0}, deadline:Date.now()+WAIT_MS}); if (!S.online) toast(t('The mechanic is offline. Set them online.','El mecánico está desconectado.')); },
   adj: v => { const [k,s] = v.split(','), by = s === '+' ? 1 : -1; const stepBy = k === 'eta' ? 5 : 10; draft[k] = Math.max(k === 'eta' ? 5 : 40, Math.min(k === 'eta' ? 180 : 2000, draft[k] + by*stepBy)); if (draft.high < draft.low) { if (k === 'low') draft.high = draft.low; else draft.low = draft.high; } render(); },
   offer: () => { buzz(); chime(); set({step:'offer', failed:null, offer:{eta:draft.eta, low:draft.low, high:draft.high}}); },
   pass: () => nextMech('passed'),
@@ -365,7 +400,9 @@ const actions = {
   askextra: () => { mModal = 'ask'; render(); },
   extra: v => { S.extra.ok = v === '1'; set({step:'arrived'}); },
   finish: () => { buzz(); dModal = mModal = null; tab = 'home'; S.history.unshift({date:new Date().toLocaleDateString(), mech:mech().name, job:jobText(), price:`$${S.offer.low}–$${S.offer.high}${S.extra && S.extra.ok ? ' + $'+S.extra.amount : ''}`}); S.history = tour ? S.historyBefore : S.history.slice(0,10); set({step:'done'}); },
-  rate: v => set({rating:+v}),
+  rate: v => { const rating = +v; set({rating, reviewTags:rating === S.rating ? S.reviewTags : []}); },
+  reviewTag: v => { const index = +v, tags = Array.isArray(S.reviewTags) ? S.reviewTags : []; if (!REVIEW_PHRASES[S.rating]?.[index]) return; set({reviewTags:tags.includes(index) ? tags.filter(i => i !== index) : [...tags,index]}); },
+  appRate: v => set({appRating:+v}),
   cancel: () => { dModal = mModal = null; set(Object.assign(fresh(), {svc:S.svc, car:S.car, place:S.place, custom:S.custom})); toast(t('Canceled','Cancelado')); },
   restart: () => set(Object.assign(fresh(), {svc:S.svc, place:S.place, custom:S.custom})),
   wipe: () => { dModal = mModal = null; tab = 'home'; set(Object.assign(fresh(), {history:[], online:true})); toast(t('Demo reset','Demo reiniciada')); },
